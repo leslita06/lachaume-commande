@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maison Lachaume · Commander en une conversation</title>
+<link rel="icon" href="assets/logo_noir.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#221F20;--iv:#F7F4EE;--or:#A8875A;--or2:#efe6d6;--gr:#6f6a66;--li:#e6dfd3;--wa:#efeae2;--waG:#075e54;--waB:#d9fdd3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Jost,system-ui,sans-serif;color:var(--ink);background:var(--iv);font-weight:400}
+h1,h2,h3,.se{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+header{background:#fff;border-bottom:1px solid var(--li);position:sticky;top:0;z-index:5}
+.top{max-width:1220px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 22px;gap:14px}
+.top img{height:48px;display:block}
+.tr{display:flex;align-items:center;gap:18px;font-size:13px;color:var(--gr)}
+.tr .ct b{color:var(--ink);font-weight:500}
+.lang{display:flex;border:1px solid var(--ink);border-radius:30px;overflow:hidden}
+.lang button{background:none;border:0;padding:6px 13px;font:500 12.5px Jost;letter-spacing:.8px;cursor:pointer;color:var(--ink)}
+.lang button.on{background:var(--ink);color:#fff}
+.hero{max-width:1220px;margin:auto;padding:46px 22px 40px;display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:start}
+.kick{font-size:11.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--or);font-weight:500}
+.hero h1{font-size:50px;line-height:1.04;margin:14px 0 16px;font-weight:600}
+.hero h1 em{color:var(--or);font-style:italic}
+.lead{font-size:16.5px;line-height:1.62;color:#4b4643;max-width:580px;font-weight:300}
+.chs{display:flex;gap:8px;margin:24px 0 14px;flex-wrap:wrap;align-items:center}
+.chs span{font-size:12px;letter-spacing:1.4px;text-transform:uppercase;color:var(--gr);margin-right:4px}
+.chs button{border:1px solid var(--ink);background:#fff;border-radius:30px;padding:8px 16px;font:500 13px Jost;cursor:pointer;display:flex;align-items:center;gap:7px;color:var(--ink)}
+.chs button.on{background:var(--ink);color:#fff}
+.chs .ic{width:15px;height:15px}
+.caps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 22px}
+.cap{background:#fff;border:1px solid var(--li);border-radius:14px;padding:13px 14px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);display:grid;grid-template-columns:38px 1fr;column-gap:12px;align-items:center;transition:.2s}
+.cap:hover,.cap.on{border-color:var(--or);box-shadow:0 8px 22px rgba(168,135,90,.16)}
+.cap .ci{grid-row:span 2;width:38px;height:38px;border-radius:50%;background:var(--or2);color:var(--or);display:flex;align-items:center;justify-content:center}
+.cap .ci .ic{width:18px;height:18px}
+.cap b{font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:700;line-height:1.1}
+.cap small{color:var(--gr);font-size:12.5px;line-height:1.35;margin-top:2px}
+.cap.full{grid-column:span 2}
+.side{background:var(--ink);color:#e9e4dc;border-radius:16px;padding:16px 18px}
+.side h3{font-family:Jost;font-weight:500;font-size:11.5px;letter-spacing:1.8px;text-transform:uppercase;color:#d8c29e;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.side h3 i{width:8px;height:8px;border-radius:50%;background:#5fc28a;display:inline-block}
+#journal{font-size:13px;line-height:1.5;max-height:190px;overflow:auto}
+#journal div{padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.14)}
+#journal div:last-child{border:0}
+#journal em{color:#d8c29e;font-style:normal;font-weight:500}
+#journal .tg{display:inline-block;font-size:10px;letter-spacing:1px;padding:1px 7px;border-radius:10px;margin-right:6px;font-weight:600;vertical-align:1px}
+.tg.c{background:#e9dcc6;color:#5c4524}.tg.d{background:#d9e6f5;color:#1f4569}.tg.r{background:#f5d6d3;color:#7a2a22}.tg.i{background:#e3e3e3;color:#333}
+/* appareil */
+.dev{width:372px;max-width:100%;margin:auto;position:relative}
+.phone{background:#111;border-radius:44px;padding:11px;box-shadow:0 30px 60px rgba(34,31,32,.35)}
+.screen{border-radius:34px;overflow:hidden;background:var(--wa);height:740px;display:flex;flex-direction:column}
+.wah{background:var(--waG);color:#fff;display:flex;align-items:center;gap:10px;padding:30px 12px 10px}
+.wah .av{width:38px;height:38px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.wah .av img{width:34px}
+.wah b{font-size:15px;display:flex;align-items:center;gap:3px;font-weight:500}.wah small{font-size:11.5px;opacity:.85}
+.chat{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:6px;background-image:radial-gradient(rgba(0,0,0,.035) 1px,transparent 1px);background-size:14px 14px}
+.m{max-width:86%;min-width:90px;padding:7px 10px 18px;border-radius:9px;font-size:13.6px;line-height:1.45;position:relative;box-shadow:0 1px .5px rgba(0,0,0,.13);white-space:pre-line;animation:pop .25s ease;overflow-wrap:anywhere}
+.m .h{position:absolute;right:8px;bottom:3px;font-size:10px;color:#667}
+.m.b{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.m.u{background:var(--waB);align-self:flex-end;border-top-right-radius:2px}
+.m .card{background:var(--iv);border-radius:8px;padding:9px 10px;margin-top:6px;border-left:3px solid var(--or);white-space:normal}
+.m .card .k{font-size:10.5px;letter-spacing:1.4px;text-transform:uppercase;color:var(--or);font-weight:600;margin-bottom:4px;display:block}
+.m table{border-collapse:collapse;font-size:12.6px;width:100%}
+.m td{padding:4px 2px;border-bottom:1px solid var(--li);vertical-align:top}.m td:first-child{color:var(--gr);width:38%}
+.m tr.tot td{border:0;font-weight:600;font-size:14px;padding-top:7px}.m tr.tot td:last-child{color:var(--ink)}
+.m .note{font-size:11px;color:#7a7470;margin-top:6px;display:block;white-space:normal}
+.m .tt{display:flex;align-items:center;gap:7px;font-weight:600;margin-bottom:3px}.m .tt .ic{color:var(--or)}
+.m img.ph{width:100%;max-width:230px;border-radius:7px;display:block;margin-bottom:4px;filter:saturate(.75) contrast(.95)}
+.m .pay{display:flex;align-items:center;gap:10px;margin-top:8px;background:var(--ink);color:#fff;border-radius:9px;padding:10px 12px;text-decoration:none;white-space:normal}
+.m .pay .ic{width:20px;height:20px;color:#d8c29e}.m .pay b{display:block;font-weight:500;font-size:13.5px}.m .pay small{font-size:11px;color:#cfc7bb}
+.sys{align-self:center;background:#e1f2fb;color:#40566b;font-size:11.5px;padding:4px 10px;border-radius:7px;text-align:center}
+.typing{align-self:flex-start;background:#fff;border-radius:9px;padding:9px 12px}
+.typing i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#999;margin:0 1.5px;animation:bl 1s infinite}
+.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}
+@keyframes bl{50%{opacity:.25}}@keyframes pop{from{transform:translateY(6px);opacity:0}}
+.qr{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;padding:0 2px}
+.qr button{background:#fff;border:1px solid #cfe5df;color:#0a7c66;border-radius:18px;padding:7px 12px;font:500 12.5px Jost;cursor:pointer;text-align:left}
+.qr button:hover,.qr button.hl{background:#e9f7f2;border-color:#0a7c66}
+.car{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;scroll-snap-type:x mandatory;flex:none}
+.pc{flex:0 0 150px;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.12);scroll-snap-align:start;display:flex;flex-direction:column}
+.pc img{width:100%;height:150px;object-fit:cover;display:block;background:#eee}
+.pc div{padding:7px 9px 9px;display:flex;flex-direction:column;gap:2px;flex:1}
+.pc b{font-family:'Cormorant Garamond',serif;font-size:16px;line-height:1.1;font-weight:700}
+.pc small{font-size:11.5px;color:var(--gr)}.pc small.d{color:#8a6a3c}
+.pc button{margin-top:auto;border:1px solid var(--ink);background:#fff;border-radius:16px;padding:5px;font:500 12px Jost;cursor:pointer}
+.pc button:hover,.pc button.hl{background:var(--ink);color:#fff}
+.voice{display:flex;align-items:center;gap:8px;min-width:190px}
+.voice .pl{width:28px;height:28px;border-radius:50%;background:#0a7c66;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.voice .pl .ic{width:13px;height:13px}
+.voice .wv{flex:1;height:22px;background:repeating-linear-gradient(90deg,#7bb3a5 0 2px,transparent 2px 5px);border-radius:3px}
+.voice small{font-size:11px;color:#667}
+.tx{display:block;font-size:12px;color:#55605a;font-style:italic;margin-top:5px;white-space:normal}
+.bar{display:flex;gap:6px;padding:8px;background:#f0f0f0;align-items:center}
+.bar input{flex:1;min-width:0;border:0;border-radius:22px;padding:11px 14px;font:14px Jost;outline:0}
+.bar button{width:42px;height:42px;border-radius:50%;border:0;background:var(--waG);color:#fff;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center}
+.bar button .ic{width:19px;height:19px}
+.bar button.rec{background:#d93025;animation:bl 1s infinite}
+/* habillage chat du site */
+.dev.site .phone{background:#fff;border-radius:18px;padding:0;border:1px solid var(--li);box-shadow:0 30px 70px rgba(34,31,32,.22)}
+.dev.site .screen{border-radius:18px;background:#fbfaf7}
+.dev.site .wah{background:#fff;color:var(--ink);border-bottom:1px solid var(--li);padding:14px 14px}
+.dev.site .wah .av{background:var(--iv);border:1px solid var(--li)}
+.dev.site .wah small{color:var(--gr);opacity:1}
+.dev.site .chat{background-image:none}
+.dev.site .m{box-shadow:none;border-radius:14px}
+.dev.site .m.b{background:#fff;border:1px solid var(--li);border-top-left-radius:4px}
+.dev.site .m.u{background:var(--ink);color:#fff;border-top-right-radius:4px}
+.dev.site .m.u .h{color:#bdb6ad}.dev.site .m.u .tx{color:#ddd6cc}
+.dev.site .qr button{border-color:var(--or);color:#6d5330;border-radius:6px}
+.dev.site .qr button:hover,.dev.site .qr button.hl{background:var(--or2)}
+.dev.site .bar{background:#fff;border-top:1px solid var(--li)}
+.dev.site .bar input{background:var(--iv)}
+.dev.site .bar button{background:var(--ink)}
+.dev.site .vf{display:none}
+.dev.site .sys{background:var(--or2);color:#6d5330}
+.dev.site .voice .pl{background:var(--or)}.dev.site .voice .wv{background:repeating-linear-gradient(90deg,#cbb58f 0 2px,transparent 2px 5px)}
+.url{display:none;font-size:11.5px;color:var(--gr);text-align:center;margin-bottom:8px;letter-spacing:.4px}
+.dev.site .url{display:block}
+.vf{width:15px;height:15px}
+.ic{width:16px;height:16px;vertical-align:-3px;flex:none}.ic.s{width:11px;height:11px;vertical-align:-1px}
+/* bandes */
+.photo{max-width:1220px;margin:0 auto;padding:40px 22px 10px;display:grid;grid-template-columns:.9fr 1.1fr;gap:46px;align-items:center}
+.photo .im{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.photo img{width:100%;border-radius:6px;aspect-ratio:4/5;object-fit:cover;display:block}
+.photo img:nth-child(2){margin-top:40px}
+.photo h2,.band h2{font-size:36px;line-height:1.1;margin:10px 0 12px}
+.photo p{color:#4b4643;line-height:1.65;font-weight:300;margin-bottom:10px}
+.pts div{display:flex;gap:12px;align-items:flex-start;margin:14px 0;font-size:14.5px;line-height:1.5}
+.pts .ic{width:22px;height:22px;color:var(--or);margin-top:1px}
+.pts b{font-weight:500}
+section.band{max-width:1220px;margin:auto;padding:54px 22px 20px}
+.band p.s{color:var(--gr);margin-bottom:26px;font-weight:300;max-width:720px;line-height:1.6}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.kp{background:#fff;border:1px solid var(--li);border-radius:14px;padding:20px 20px 18px;position:relative}
+.kp .lb{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;color:var(--or);font-weight:500}
+.kp .v{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:600;line-height:1;margin:12px 0 6px}
+.kp .v small{font-size:20px;font-weight:500}
+.kp b{display:block;font-weight:500;font-size:15px;margin-bottom:4px}
+.kp p{font-size:13px;color:var(--gr);line-height:1.5}
+.kp .cb{position:absolute;top:16px;right:16px;font-size:10px;letter-spacing:1px;border:1px solid var(--or);color:var(--or);border-radius:10px;padding:1px 8px;font-weight:600}
+.fn{font-size:12.5px;color:var(--gr);margin-top:14px;line-height:1.55}
+.mods{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 18px;counter-reset:n}
+.mods div{display:flex;gap:12px;align-items:baseline;border-bottom:1px solid var(--li);padding:10px 0;font-size:14.5px}
+.mods span{font-family:'Cormorant Garamond',serif;color:var(--or);font-size:20px;font-weight:700;min-width:24px}
+.dl{display:inline-flex;align-items:center;gap:10px;margin-top:24px;background:var(--ink);color:#fff;text-decoration:none;border-radius:30px;padding:12px 22px;font-size:14px;font-weight:500}
+.dl .ic{width:18px;height:18px;color:#d8c29e}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.bx{background:#fff;border:1px solid var(--li);border-radius:14px;padding:20px}
+.bx .bi{width:42px;height:42px;border-radius:50%;background:var(--or2);color:var(--or);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.bx .bi .ic{width:20px;height:20px}
+.bx b{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:700;display:block;margin-bottom:6px;line-height:1.15}
+.bx p{font-size:13.5px;color:#57514d;line-height:1.55;font-weight:300}
+footer{background:var(--ink);color:#cfc7bb;font-size:13px;text-align:center;padding:34px 22px 30px;line-height:1.75;margin-top:60px;font-weight:300}
+footer img{height:54px;margin-bottom:14px}
+footer b{color:#fff;font-weight:400}
+@media(max-width:980px){.hero{grid-template-columns:1fr;padding:24px 14px;gap:24px}.hero h1{font-size:36px}
+.photo{grid-template-columns:1fr;gap:24px;padding:30px 16px 0}.kpi{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}.mods{grid-template-columns:1fr 1fr}
+.tr .ct{display:none}.top img{height:40px}.top{padding:10px 14px}
+.phone{border-radius:34px;padding:8px}.screen{height:660px;border-radius:27px}.wah{padding-top:16px}
+section.band{padding:40px 16px 10px}.photo h2,.band h2{font-size:29px}}
+@media(max-width:520px){.kpi,.grid4,.mods{grid-template-columns:1fr}.cap small{display:none}.cap{padding:11px 12px;grid-template-columns:32px 1fr}.cap .ci{width:32px;height:32px}.cap b{font-size:17px}.lead{font-size:15px}
+.hero h1{font-size:33px}.kp .v{font-size:40px}.chs button{padding:7px 13px}}
+</style></head><body>
+<header><div class="top"><img src="assets/logo.svg" alt="Lachaume, maître fleuriste depuis 1845, Paris"><div class="tr"><div class="ct" data-t="ct">Une question ? <b>+33 (0)1 42 60 59 74</b> · contact@lachaume.com</div><div class="lang"><button data-l="fr" class="on">FR</button><button data-l="en">EN</button></div></div></div></header>
+
+<div class="hero">
+<div>
+<span class="kick" data-t="kick">Service client · WhatsApp et chat du site · FR / EN</span>
+<h1 data-t="h1">Une création Lachaume, <em>commandée en une conversation.</em></h1>
+<p class="lead" data-t="lead">L'assistant propose les créations de la maison et leurs prix, demande l'occasion, la date et la zone de livraison, recueille le message de la carte, récapitule et envoie le lien de paiement. Les devis et les réclamations partent à vos fleuristes, dossier complet.</p>
+<div class="chs"><span data-t="canal">Canal</span><button data-ch="wa" class="on"><i data-i="wa"></i>WhatsApp</button><button data-ch="site"><i data-i="web"></i><span data-t="site" style="margin:0;letter-spacing:0;text-transform:none;font-size:13px;color:inherit">Chat du site</span></button></div>
+<div class="caps" id="caps">
+<button class="cap" data-go="sv"><span class="ci" data-i="heart"></span><b data-t="c1">Saint-Valentin</b><small data-t="c1s">Le Bouquet Amour, livré le vendredi 12 février</small></button>
+<button class="cap" data-go="mar"><span class="ci" data-i="ring"></span><b data-t="c2">Devis mariage</b><small data-t="c2s">120 invités, Paris 16e, transmis à l'équipe</small></button>
+<button class="cap" data-go="rec"><span class="ci" data-i="cam"></span><b data-t="c3">Réclamation</b><small data-t="c3s">Photo d'un bouquet abîmé, dossier prioritaire</small></button>
+<button class="cap" data-go="voc"><span class="ci" data-i="mic"></span><b data-t="c4">Note vocale</b><small data-t="c4s">Roses blanches pour un anniversaire à Neuilly</small></button>
+<button class="cap full" data-go="lib"><span class="ci" data-i="flower"></span><b data-t="c5">Commander librement</b><small data-t="c5s">Les 36 créations du site, toutes les zones de livraison</small></button>
+</div>
+<div class="side"><h3><i></i><span data-t="cb">Côté boutique</span></h3><div id="journal"><div data-t="j0">Les commandes préparées, devis et réclamations transmis s'affichent ici, en temps réel.</div></div></div>
+</div>
+<div class="dev" id="dev"><div class="url">maisonlachaume.com</div><div class="phone"><div class="screen">
+<div class="wah"><div class="av"><img src="assets/logo_noir.png" alt=""></div><div><b>Maison Lachaume <svg class="vf" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#25d366"/><path d="m7 12.5 3.2 3L17 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></b><small id="st">en ligne</small></div></div>
+<div class="chat" id="chat"></div>
+<div class="bar"><input id="in" autocomplete="off"><button id="mic" title="Note vocale" data-i="mic"></button><button id="send" title="Envoyer" data-i="send"></button></div>
+</div></div></div>
+</div>
+
+<section class="photo"><div class="im"><img src="assets/le-bouquet-amour_1.jpg" alt="Le Bouquet Amour, Lachaume"><img src="assets/le-ble-naturel.jpg" alt="Le Blé Naturel, Lachaume"></div>
+<div><span class="kick" data-t="pk">Ce que fait l'assistant</span><h2 data-t="ph2">Il vend comme la boutique, et laisse aux fleuristes ce qui leur revient.</h2>
+<p data-t="pp">Il connaît les créations, leurs tailles et leurs prix, les zones et les jours de livraison publiés par la maison. Il ne promet ni geste, ni remplacement, ni délai que l'équipe n'a pas décidé.</p>
+<div class="pts"><div><span data-i="flower"></span><span data-t="p1"><b>Les vraies créations.</b> Les 36 créations du site, prix TTC « à partir de », tailles et option vase.</span></div>
+<div><span data-i="pin"></span><span data-t="p2"><b>Zone et jour vérifiés.</b> Fleurs fraîches à Paris, Neuilly et Boulogne du mardi au vendredi ; le reste en 5 à 7 jours ouvrés en Europe, au Royaume-Uni et aux États-Unis.</span></div>
+<div><span data-i="card"></span><span data-t="p3"><b>Récapitulatif et lien de paiement.</b> Création, date, carte, total TTC ; les frais de livraison s'affichent avant la validation.</span></div>
+<div><span data-i="relay"></span><span data-t="p4"><b>Relais vers l'équipe.</b> Devis de réception et réclamations transmis avec photos et réponses : le client ne répète rien.</span></div></div></div></section>
+
+<section class="band"><span class="kick" data-t="kk">Indicateurs de service</span><h2 data-t="kh2">Six cibles pour piloter le service client</h2>
+<p class="s" data-t="ks">Des cibles de départ, à valider par la maison puis à ajuster après un premier mois de mesure. Elles se mesurent sur l'horodatage des conversations WhatsApp, du chat du site et de la boîte contact@lachaume.com.</p>
+<div class="kpi">
+<div class="kp"><span class="cb" data-t="cible">CIBLE</span><span class="lb" data-t="k1l">Première réponse</span><div class="v">&lt; 1 <small>min</small></div><b data-t="k1">WhatsApp et chat du site</b><p data-t="k1p">Réponse de l'assistant, 24 h/24, 7 j/7, y compris le dimanche.</p></div>
+<div class="kp"><span class="cb" data-t="cible">CIBLE</span><span class="lb" data-t="k2l">Relais humain</span><div class="v">&lt; 30 <small>min</small></div><b data-t="k2">Prise en main par une fleuriste</b><p data-t="k2p">Pendant les heures d'ouverture de la boutique, après un passage de relais.</p></div>
+<div class="kp"><span class="cb" data-t="cible">CIBLE</span><span class="lb" data-t="k3l">E-mail</span><div class="v">&lt; 4 <small>h</small></div><b data-t="k3">Réponse à contact@lachaume.com</b><p data-t="k3p">En heures ouvrées : facture, modification, annulation.</p></div>
+<div class="kp"><span class="cb" data-t="cible">CIBLE</span><span class="lb" data-t="k4l">Résolution</span><div class="v">≥ 80 <small>%</small></div><b data-t="k4">Résolues au premier contact</b><p data-t="k4p">Demandes closes sans relance du client ni second échange.</p></div>
+<div class="kp"><span class="cb" data-t="cible">CIBLE</span><span class="lb" data-t="k5l">Réclamation</span><div class="v">24 <small>h</small></div><b data-t="k5">Solution proposée</b><p data-t="k5p">Création abîmée ou erronée, en heures ouvrées, à partir des photos reçues.</p></div>
+<div class="kp"><span class="cb" data-t="cible">CIBLE</span><span class="lb" data-t="k6l">Réceptions</span><div class="v">48 <small>h</small></div><b data-t="k6">Premier retour sur un devis</b><p data-t="k6p">Mariage, dîner, événement d'entreprise, en heures ouvrées.</p></div>
+</div>
+<p class="fn" data-t="kf">Suivis en parallèle, sans cible tant qu'ils ne sont pas mesurés : part des conversations qui aboutissent à une commande, réclamations pour 100 commandes, motifs de contact les plus fréquents.</p></section>
+
+<section class="band"><span class="kick" data-t="mk">Modèles de réponses</span><h2 data-t="mh2">Quinze situations fréquentes, au ton de la maison</h2>
+<p class="s" data-t="ms">Prêts à l'emploi par e-mail, WhatsApp ou chat, en français et en anglais, fondés sur les conditions publiées par Lachaume.</p>
+<div class="mods" id="mods"></div>
+<a class="dl" href="assets/Lachaume_modeles-de-reponses.pdf" target="_blank" rel="noopener"><span data-i="doc"></span><span data-t="mdl">Télécharger les 15 modèles (PDF)</span></a></section>
+
+<section class="band"><span class="kick" data-t="gk">Les garde-fous</span><h2 data-t="gh2">Ce que l'assistant ne fait jamais seul</h2>
+<div class="grid4">
+<div class="bx"><span class="bi" data-i="gift"></span><b data-t="g1">Aucun geste promis</b><p data-t="g1p">Remplacement, avoir ou remboursement : proposés par une fleuriste, après examen des photos.</p></div>
+<div class="bx"><span class="bi" data-i="clock"></span><b data-t="g2">Aucun délai inventé</b><p data-t="g2p">Il annonce les délais publiés par la maison, et rien d'autre.</p></div>
+<div class="bx"><span class="bi" data-i="lock"></span><b data-t="g3">Paiement sur la boutique</b><p data-t="g3p">Le lien renvoie vers le paiement sécurisé du site : aucune carte bancaire dans la conversation.</p></div>
+<div class="bx"><span class="bi" data-i="relay"></span><b data-t="g4">Relais au bon moment</b><p data-t="g4p">Devis, réclamation, demande particulière : l'équipe reprend avec tout l'historique.</p></div>
+</div></section>
+
+<footer><img src="assets/logo_blanc.png" alt="Lachaume"><br><b>103 rue du Faubourg Saint-Honoré, 75008 Paris</b> · contact@lachaume.com · +33 (0)1 42 60 59 74<br><span data-t="fh">Lundi 9 h-18 h · mardi au vendredi 8 h 30-19 h (mercredi dès 9 h) · samedi 8 h 30-17 h · fermé le dimanche</span><br><span data-t="fp">Prix « à partir de », TTC, hors frais de livraison, tels que publiés sur maisonlachaume.com.</span></footer>
+
+<script>
+const CAT=[{"h":"ble-totem-argente","fr":"Blé Totem – Argenté","en":"Blé Totem – Argenté","p":110.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/MGU3142r.jpg?v=1724663503&width=500","v":[["environ 100 épis","about 100 stems",110.0],["environ 250 épis","about 250 stems",250.0]]},{"h":"magie-dhiver","fr":"Magie d'Hiver","en":"Magie d'Hiver","p":175.0,"f":"frais","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/lachaume-noel-2026-p1080900_4df2f998-a480-4140-956b-4288dad09bb8.webp?v=1795472299&width=500","v":[["Taille I / Sans vase","Size I / Without vase",175.0],["Taille I / Avec vase","Size I / With vase",205.0],["Taille II / Sans vase","Size II / Without vase",230.0],["Taille II / Avec vase","Size II / With vase",270.0],["Taille III / Sans vase","Size III / Without vase",300.0],["Taille III / Avec vase","Size III / With vase",345.0]]},{"h":"feerie-rosee","fr":"Féerie Rosée","en":"Féerie Rosée","p":175.0,"f":"frais","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/lachaume-noel-2026-p1080865_3fd9ac27-3c3d-4987-aab8-a15d05e2a420.webp?v=1795472149&width=500","v":[["Taille I / Sans vase","Size I / Without vase",175.0],["Taille I / Avec vase","Size I / With vase",205.0],["Taille II / Sans vase","Size II / Without vase",230.0],["Taille II / Avec vase","Size II / With vase",270.0],["Taille III / Sans vase","Size III / Without vase",300.0],["Taille III / Avec vase","Size III / With vase",345.0]]},{"h":"l-eclat-des-fetes","fr":"L’Éclat des Fêtes","en":"L’Éclat des Fêtes","p":180.0,"f":"sec","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/lachaume-produit-noel-2026-39-bouquet-rouge-et-or-v2.webp?v=1793713642&width=500","v":[["Default Title","Default Title",180.0]]},{"h":"le-ble-stephanie","fr":"Le Blé Stéphanie","en":"Le Blé Stéphanie","p":140.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/cover_Stephanie.webp?v=1793818736&width=500","v":[["Sans nœud","No bow",140.0],["Nœud rouge","Red bow",145.0],["Nœud vert","Green bow",145.0]]},{"h":"couronne-blanche","fr":"La Couronne - Blanche","en":"La Couronne - White","p":230.0,"f":"sec","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/couronne-verte-packshot-1600x2400_4456082f-72df-4a0f-a377-0083ba6e795d.jpg?v=1793372923&width=500","v":[["Default Title","Default Title",230.0]]},{"h":"couronne-rouge","fr":"La Couronne - Rouge","en":"La Couronne - Red","p":230.0,"f":"sec","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/couronne-rouge-packshot-1600x2400.jpg?v=1793372542&width=500","v":[["Default Title","Default Title",230.0]]},{"h":"bouquet-blanc-noel","fr":"L’Éclat Doré","en":"L’Éclat Doré","p":180.0,"f":"sec","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/bouquet-ble-dore-packshot-1600x2400.webp?v=1793374322&width=500","v":[["Default Title","Default Title",180.0]]},{"h":"le-bouquet-celeste","fr":"Le Bouquet Céleste","en":"Le Bouquet Céleste","p":210.0,"f":"sec","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/Group22_3.webp?v=1791209350&width=500","v":[["Default Title","Default Title",210.0]]},{"h":"folie-champetre","fr":"Folie Champêtre","en":"Folie Champêtre","p":95.0,"f":"frais","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/MGU3778.jpg?v=1721664561&width=500","v":[["Taille I / Sans vase","Size I / Without vase",95.0],["Taille I / Avec vase","Size I / With vase",115.0],["Taille II / Sans vase","Size II / Without vase",150.0],["Taille II / Avec vase","Size II / With vase",180.0]]},{"h":"le-ble-lavande","fr":"Le Blé-Lavande","en":"Le Blé-Lavande","p":170.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/L-lavande-side-opti-1_2.webp?v=1776783729&width=500","v":[["Taille I","Size I",170.0],["Taille II","Size II",270.0]]},{"h":"le-bouquet-isee","fr":"Le Bouquet Isée","en":"Le Bouquet Isée","p":190.0,"f":"sec","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/L-Isee-lifestyle-opti-4_0aafc328-6711-4458-9e47-734e4210ef07.webp?v=1778675547&width=500","v":[["Default Title","Default Title",190.0]]},{"h":"le-bouquet-amour","fr":"Le Bouquet Amour","en":"Le Bouquet Amour","p":150.0,"f":"frais","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/f061125-tara-levy-36_1.jpg?v=1769536425&width=500","v":[["21 roses / Sans vase","21 roses / Without vase",150.0],["21 roses / Avec vase","21 roses / With vase",190.0],["50 roses / Sans vase","50 roses / Without vase",330.0],["50 roses / Avec vase","50 roses / With vase",380.0]]},{"h":"ble-totem-dore","fr":"Blé Totem – Doré","en":"Blé Totem – Doré","p":110.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/Totem_D_Cover.jpg?v=1731503341&width=500","v":[["environ 100 épis","about 100 stems",110.0],["environ 250 épis","about 250 stems",250.0]]},{"h":"ble-totem-naturel","fr":"Blé Totem – Naturel","en":"Blé Totem – Naturel","p":110.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/CHAUVME2401005_79e90d03-23f6-43ee-a1d0-0db57471b176.jpg?v=1731279941&width=500","v":[["environ 100 épis","about 100 stems",110.0],["environ 250 épis","about 250 stems",250.0]]},{"h":"le-lingot-dor","fr":"Le Lingot d'Or","en":"Le Lingot d'Or","p":650.0,"f":"sec","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/061125-tara-levy-17_1.jpg?v=1763503612&width=500","v":[["Default Title","Default Title",650.0]]},{"h":"le-bouquet-orphee","fr":"Le Bouquet Orphée","en":"Le Bouquet Orphée","p":190.0,"f":"sec","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/Frame1_2.webp?v=1791207566&width=500","v":[["Default Title","Default Title",190.0]]},{"h":"le-ble-hortensias-automne","fr":"Le Blé-Hortensias Automne","en":"Le Blé-Hortensias Automne","p":170.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/Frame2.webp?v=1791207568&width=500","v":[["Taille I","Size I",170.0],["Taille II","Size II",270.0]]},{"h":"le-ble-hortensias-blanc","fr":"Le Blé-Hortensias Blanc","en":"Le Blé-Hortensias Blanc","p":170.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/lachaume_ble_hortensias_blanc_2.3b_hero_mobile_cover.jpg?v=1757882980&width=500","v":[["Taille I","Size I",170.0],["Taille II","Size II",270.0]]},{"h":"coeur-eternel-rose-coeur","fr":"Cœur Eternel – Rose Cœur","en":"Cœur Eternel – Rose Cœur","p":300.0,"f":"eternel","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/3_6fa9e208-1a00-4a48-891c-d37de6066ee0.webp?v=1746049214&width=500","v":[["Default Title","Default Title",300.0]]},{"h":"dome-de-ble","fr":"Dôme de Blé","en":"Dôme de Blé","p":115.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/MGU1871-WEB_4ef0a32a-2518-4629-a8a5-24ac7f218f0b.jpg?v=1731587080&width=500","v":[["Default Title","Default Title",115.0]]},{"h":"harmonie-de-ble-dore","fr":"Harmonie de Blé Doré","en":"Harmonie de Blé Doré","p":175.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/MGU1739-WEB_3f4b5b04-8bb1-4db9-9a76-b3b7ec968368.jpg?v=1731280391&width=500","v":[["Default Title","Default Title",175.0]]},{"h":"les-roses-blanches","fr":"Les Roses Blanches","en":"Les Roses Blanches","p":75.0,"f":"frais","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/Cover_WR.jpg?v=1731482008&width=500","v":[["12 roses blanches / Sans vase","12 white roses / Without vase",75.0],["12 roses blanches / Avec vase","12 white roses / With vase",105.0],["25 roses blanches / Sans vase","25 white roses / Without vase",150.0],["25 roses blanches / Avec vase","25 white roses / With vase",190.0],["50 roses blanches / Sans vase","50 white roses / Without vase",300.0],["50 roses blanches / Avec vase","50 white roses / With vase",350.0],["75 roses blanches / Sans vase","75 white roses / Without vase",450.0],["75 roses blanches / Avec vase","75 white roses / With vase",550.0],["100 roses blanches / Sans vase","100 white roses / Without vase",600.0],["100 roses blanches / Avec vase","100 white roses / With vase",700.0]]},{"h":"harmonie-de-ble","fr":"Harmonie de Blé","en":"Harmonie de Blé","p":150.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/MGU4072_2.jpg?v=1721664759&width=500","v":[["Default Title","Default Title",150.0]]},{"h":"le-ble-naturel","fr":"Le Blé - Naturel","en":"Le Blé - Naturel","p":55.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/maison-lachaume-ble-naturel--MLBN2025_Front-portrait-4x5-taille4v2.jpg?v=1757349622&width=500","v":[["environ 60 épis","about 60 stems",55.0],["environ 120 épis","about 120 stems",100.0],["environ 180 épis","about 180 stems",150.0],["environ 300 épis","about 300 stems",200.0],["environ 450 épis","about 450 stems",300.0]]},{"h":"le-ble-dore","fr":"Le Blé – Doré","en":"Le Blé – Doré","p":55.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/MGU3498.jpg?v=1721665659&width=500","v":[["environ 60 épis","about 60 stems",55.0],["environ 100 épis","about 100 stems",100.0],["environ 150 épis","about 150 stems",150.0],["environ 200 épis","about 200 stems",200.0],["environ 300 épis","about 300 stems",300.0],["environ 450 épis","about 450 stems",450.0]]},{"h":"le-coffret-ble-naturel","fr":"Le Coffret Blé - Naturel","en":"Le Coffret Blé - Naturel","p":50.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/15s.jpg?v=1722585950&width=500","v":[["Default Title","Default Title",50.0]]},{"h":"le-coffret-ble-dore","fr":"Le Coffret Blé – Doré","en":"Le Coffret Blé – Doré","p":50.0,"f":"ble","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/16s.jpg?v=1722585950&width=500","v":[["Default Title","Default Title",50.0]]},{"h":"dome-amour-eternel","fr":"Dôme Amour Éternel","en":"Dôme Amour Éternel","p":100.0,"f":"eternel","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/50-1s3.jpg?v=1722765740&width=500","v":[["Default Title","Default Title",100.0]]},{"h":"dome-passion-eternelle","fr":"Dôme Passion Éternelle","en":"Dôme Passion Éternelle","p":95.0,"f":"eternel","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/47-1s3.jpg?v=1722765740&width=500","v":[["Rouge","Red",95.0],["Blanc","White",95.0],["Rose","Pink",95.0]]},{"h":"coffret-eternel","fr":"Coffret Éternel","en":"Coffret Éternel","p":60.0,"f":"eternel","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/45s.jpg?v=1722585950&width=500","v":[["Blanc","White",60.0],["Rouge","Red",60.0],["Rose","Pink",60.0]]},{"h":"coeur-eternel-rouge","fr":"Cœur Eternel – Rouge","en":"Cœur Eternel – Rouge","p":300.0,"f":"eternel","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/41-1s.jpg?v=1722585951&width=500","v":[["Taille I","Size I",300.0],["Taille II","Size II",500.0],["Taille III","Size III",700.0]]},{"h":"coeur-eternel-pastel","fr":"Cœur Eternel – Pastel","en":"Cœur Eternel – Pastel","p":300.0,"f":"eternel","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/MGU3820.jpg?v=1721664145&width=500","v":[["Taille I","Size I",300.0],["Taille II","Size II",500.0],["Taille III","Size III",700.0]]},{"h":"les-roses","fr":"Les Roses","en":"Les Roses","p":75.0,"f":"frais","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/Maskgroup-2026-01-27T212425.520.webp?v=1769545498&width=500","v":[["12 roses rouges / Sans vase","12 red roses / Without vase",75.0],["12 roses rouges / Avec vase","12 red roses / With vase",105.0],["25 roses rouges / Sans vase","25 red roses / Without vase",150.0],["25 roses rouges / Avec vase","25 red roses / With vase",190.0],["50 roses rouges / Sans vase","50 red roses / Without vase",300.0],["50 roses rouges / Avec vase","50 red roses / With vase",350.0],["75 roses rouges / Sans vase","75 red roses / Without vase",450.0],["75 roses rouges / Avec vase","75 red roses / With vase",550.0],["100 roses rouges / Sans vase","100 red roses / Without vase",600.0],["100 roses rouges / Avec vase","100 red roses / With vase",700.0]]},{"h":"le-bouquet-pastel","fr":"Le Bouquet Pastel","en":"Le Bouquet Pastel","p":100.0,"f":"frais","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/Maskgroup-2026-05-25T104420.927.webp?v=1779698690&width=500","v":[["Taille I / Sans vase","Size I / Without vase",100.0],["Taille I / Avec vase","Size I / With vase",120.0],["Taille II / Sans vase","Size II / Without vase",150.0],["Taille II / Avec vase","Size II / With vase",180.0],["Taille III / Sans vase","Size III / Without vase",200.0],["Taille III / Avec vase","Size III / With vase",240.0],["Taille IV / Sans vase","Size IV / Without vase",300.0],["Taille IV / Avec vase","Size IV / With vase",345.0],["Taille V / Sans vase","Size V / Without vase",400.0],["Taille V / Avec vase","Size V / With vase",450.0],["Taille VI / Sans vase","Size VI / Without vase",500.0],["Taille VI / Avec vase","Size VI / With vase",560.0]]},{"h":"le-bouquet-blanc-1","fr":"Le Bouquet Blanc","en":"Le Bouquet Blanc","p":100.0,"f":"frais","img":"https://cdn.shopify.com/s/files/1/0649/6272/4015/files/MGU3434.jpg?v=1721665974&width=500","v":[["Taille I / Sans vase","Size I / Without vase",100.0],["Taille I / Avec vase","Size I / With vase",120.0],["Taille II / Sans vase","Size II / Without vase",150.0],["Taille II / Avec vase","Size II / With vase",180.0],["Taille III / Sans vase","Size III / Without vase",200.0],["Taille III / Avec vase","Size III / With vase",240.0],["Taille IV / Sans vase","Size IV / Without vase",300.0],["Taille IV / Avec vase","Size IV / With vase",345.0],["Taille V / Sans vase","Size V / Without vase",400.0],["Taille V / Avec vase","Size V / With vase",450.0],["Taille VI / Sans vase","Size VI / Without vase",500.0],["Taille VI / Avec vase","Size VI / With vase",560.0]]}];
+const IC={wa:'<path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/>',
+web:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/>',
+heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
+ring:'<circle cx="12" cy="15" r="6"/><path d="m9 4 3 5 3-5-1.5-2h-3z"/>',
+cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/>',
+mic:'<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>',
+flower:'<circle cx="12" cy="9" r="2.5"/><path d="M12 6.5V4M14.4 8.2l2.3-1M14.4 9.8l2.3 1M9.6 8.2l-2.3-1M9.6 9.8l-2.3 1M12 11.5V22M12 18c-2-2.5-5-3-6-2 1 2 4 3 6 2zM12 16c2-2.5 5-3 6-2-1 2-4 3-6 2z"/>',
+send:'<path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/>',
+lock:'<rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+ok:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',
+pin:'<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
+relay:'<path d="m16 3 4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"/>',
+doc:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+play:'<polygon points="6 3 20 12 6 21 6 3" fill="currentColor"/>',
+truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/>'};
+const I=(k,c)=>'<svg class="ic '+(c||'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>';
+const TX={fr:{},en:{ct:'Any question? <b>+33 (0)1 42 60 59 74</b> · contact@lachaume.com',kick:'Customer service · WhatsApp and website chat · FR / EN',h1:'A Lachaume creation, <em>ordered in one conversation.</em>',
+lead:'The assistant suggests the house creations with their prices, asks for the occasion, the date and the delivery area, takes the card message, sums up and sends the payment link. Quote requests and complaints go to your florists, with the full file.',
+canal:'Channel',site:'Website chat',c1:'Valentine’s Day',c1s:'The Bouquet Amour, delivered on Friday 12 February',c2:'Wedding quote',c2s:'120 guests, Paris 16th, passed on to the team',c3:'Complaint',c3s:'Photo of a damaged bouquet, priority file',c4:'Voice note',c4s:'White roses for a birthday in Neuilly',c5:'Free order',c5s:'All 36 creations of the website, every delivery area',
+cb:'Shop side',j0:'Prepared orders, quote requests and complaints passed on appear here, in real time.',pk:'What the assistant does',ph2:'It sells like the shop does, and leaves the florists what is theirs to decide.',
+pp:'It knows the creations, their sizes and prices, and the delivery areas and days published by the house. It never promises a gesture, a replacement or a lead time the team has not decided.',
+p1:'<b>The real creations.</b> The 36 creations of the website, “from” prices incl. VAT, sizes and vase option.',p2:'<b>Area and day checked.</b> Fresh flowers in Paris, Neuilly and Boulogne from Tuesday to Friday; everything else in 5 to 7 working days in Europe, the UK and the US.',
+p3:'<b>Summary and payment link.</b> Creation, date, card, total incl. VAT; delivery costs are shown before payment is confirmed.',p4:'<b>Hand-over to the team.</b> Reception quotes and complaints passed on with photos and answers: the customer never repeats anything.',
+kk:'Service indicators',kh2:'Six targets to steer customer service',ks:'Starting targets, to be approved by the house and adjusted after a first month of measurement. They are measured on the timestamps of WhatsApp conversations, website chat and the contact@lachaume.com mailbox.',
+cible:'TARGET',k1l:'First response',k1:'WhatsApp and website chat',k1p:'Answer from the assistant, 24/7, Sundays included.',k2l:'Human hand-over',k2:'Taken over by a florist',k2p:'During shop opening hours, after a hand-over.',k3l:'E-mail',k3:'Reply to contact@lachaume.com',k3p:'In working hours: invoice, change, cancellation.',
+k4l:'Resolution',k4:'Solved at first contact',k4p:'Requests closed with no reminder and no second exchange.',k5l:'Complaint',k5:'Solution offered',k5p:'Damaged or wrong creation, in working hours, based on the photos received.',k6l:'Receptions',k6:'First reply on a quote',k6p:'Wedding, dinner, corporate event, in working hours.',
+kf:'Tracked alongside, with no target until measured: share of conversations ending in an order, complaints per 100 orders, most frequent contact reasons.',mk:'Reply templates',mh2:'Fifteen frequent situations, in the house tone',ms:'Ready to use by e-mail, WhatsApp or chat, in French and English, based on the conditions published by Lachaume.',mdl:'Download the 15 templates (PDF)',
+gk:'Safeguards',gh2:'What the assistant never does alone',g1:'No gesture promised',g1p:'Replacement, credit or refund: offered by a florist, after reviewing the photos.',g2:'No invented lead time',g2p:'It states the lead times published by the house, nothing else.',g3:'Payment on the shop',g3p:'The link leads to the secure checkout of the website: no card number in the conversation.',g4:'Hand-over at the right time',g4p:'Quote, complaint, special request: the team takes over with the full history.',
+fh:'Monday 9am-6pm · Tuesday to Friday 8.30am-7pm (Wednesday from 9am) · Saturday 8.30am-5pm · closed on Sunday',fp:'“From” prices, incl. VAT, excluding delivery costs, as published on maisonlachaume.com.'}};
+document.querySelectorAll('[data-t]').forEach(e=>TX.fr[e.dataset.t]=e.innerHTML);
+const MODS={fr:['Livraison des fleurs fraîches à Paris, Neuilly, Boulogne','Livraison en Europe, au Royaume-Uni, aux États-Unis','Une date ou une zone que nous ne livrons pas','Demande de devis : mariage ou réception','Demande de facture','Modification d’une commande','Annulation d’une commande','Message de la carte','Création arrivée abîmée ou différente','Colis en retard ou non reçu','Destinataire absent à la livraison','Message d’absence : hors horaires, dimanche','Entretien du blé','Entretien des fleurs éternelles','Entretien des fleurs fraîches'],
+en:['Fresh flower delivery in Paris, Neuilly, Boulogne','Delivery to Europe, the UK and the US','A date or area we do not deliver','Quote request: wedding or reception','Invoice request','Changing an order','Cancelling an order','Card message','Creation damaged or different on arrival','Late or missing parcel','Recipient absent at delivery','Away message: outside hours, Sunday','Caring for wheat','Caring for eternal flowers','Caring for fresh flowers']};
+let LANG='fr',CH='wa',RUN=0,Q=[],pending=null,busy=0;
+const AUTO=location.search.includes('auto=1');const STEP=AUTO?30:1150;
+const t=(f,e)=>LANG=='en'?e:f;
+const C=document.getElementById('chat'),J=document.getElementById('journal'),IN=document.getElementById('in');
+const T=()=>new Date().toLocaleTimeString(LANG=='en'?'en-GB':'fr-FR',{hour:'2-digit',minute:'2-digit'});
+const eu=n=>(LANG=='en'?'€'+n.toLocaleString('en-GB',{minimumFractionDigits:2}):n.toLocaleString('fr-FR',{minimumFractionDigits:2}).replace(/\u202f|\u00a0/g,' ')+' €');
+const esc=s=>s.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+async function W(ms){const my=RUN;await new Promise(r=>setTimeout(r,ms));if(my!==RUN)throw 'stop'}
+function sc(){C.scrollTop=C.scrollHeight}
+function add(cls,html){const d=document.createElement('div');d.className='m '+cls;d.innerHTML=html+'<span class="h">'+T()+(cls=='u'?' ✓✓':'')+'</span>';C.appendChild(d);sc();return d}
+function sys(h){const d=document.createElement('div');d.className='sys';d.innerHTML=h;C.appendChild(d);sc()}
+function log(tag,txt){const d=document.createElement('div');const L={c:t('COMMANDE','ORDER'),d:t('DEVIS','QUOTE'),r:t('RÉCLAMATION','COMPLAINT'),i:'INFO'};d.innerHTML='<span class="tg '+tag+'">'+L[tag]+'</span><em>'+T()+'</em> · '+txt;if(J.firstElementChild&&J.firstElementChild.dataset.t=='j0')J.innerHTML='';J.prepend(d)}
+async function bot(html,delay){const t0=document.createElement('div');t0.className='typing';t0.innerHTML='<i></i><i></i><i></i>';C.appendChild(t0);sc();st(t('écrit…','typing…'));try{await W(AUTO?20:(delay||750))}finally{t0.remove();st(t('en ligne','online'))}return add('b',html)}
+function st(x){document.getElementById('st').textContent=CH=='site'?t('Nos fleuristes répondent aussi ici','Our florists also reply here'):x}
+function lab(it){return typeof it=='string'?it:it.l}
+function ask(list){const my=RUN;return new Promise(async res=>{const d=document.createElement('div');d.className='qr';
+list.forEach(it=>{const b=document.createElement('button');b.textContent=lab(it);b.onclick=()=>{if(my!==RUN)return;d.remove();add('u',esc(it.u||lab(it)));res(it.v!==undefined?it.v:lab(it))};d.appendChild(b)});C.appendChild(d);sc();
+if(Q.length){try{await W(STEP)}catch(e){return}const w=Q.shift();const b=[...d.children].find(x=>x.textContent.toLowerCase().includes(String(w).toLowerCase()))||d.children[0];b.classList.add('hl');try{await W(AUTO?10:420)}catch(e){return}b.click()}})}
+function askText(ph,sugg){const my=RUN;IN.placeholder=ph;return new Promise(async res=>{let d=null;
+const done=v=>{pending=null;if(d)d.remove();IN.placeholder=t('Écrivez votre message…','Type a message…');res(v)};
+pending=v=>{if(my!==RUN)return;add('u',esc(v));done(v)};
+if(sugg){d=document.createElement('div');d.className='qr';sugg.forEach(s=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>pending&&pending(s);d.appendChild(b)});C.appendChild(d);sc()}
+if(Q.length){try{await W(STEP*.6)}catch(e){return}const v=Q.shift();for(let i=1;i<=v.length;i++){IN.value=v.slice(0,i);try{await W(AUTO?0:22)}catch(e){return}}IN.value='';pending&&pending(v)}})}
+function askCards(items){const my=RUN;return new Promise(async res=>{const d=document.createElement('div');d.className='car';
+items.forEach(p=>{const c=document.createElement('div');c.className='pc';const fr=p.f=='frais';
+c.innerHTML='<img src="'+p.img+'" alt="" loading="lazy"><div><b>'+(LANG=='en'?p.en:p.fr)+'</b><small>'+t('à partir de ','from ')+eu(p.p)+' '+t('TTC','incl. VAT')+'</small><small class="d">'+(fr?t('Fleurs fraîches · J+1','Fresh flowers · next day'):t('Livré en 5 à 7 j ouvrés','Delivered in 5-7 working days'))+'</small><button>'+t('Choisir','Choose')+'</button></div>';
+c.querySelector('button').onclick=()=>{if(my!==RUN)return;d.querySelectorAll('button').forEach(x=>x.disabled=true);add('u',esc(LANG=='en'?p.en:p.fr));res(p)};d.appendChild(c)});C.appendChild(d);sc();
+if(Q.length){try{await W(STEP*1.4)}catch(e){return}const w=Q.shift();const i=Math.max(0,items.findIndex(p=>p.h==w));const b=d.children[i].querySelector('button');d.children[i].scrollIntoView({block:'nearest',inline:'nearest'});b.classList.add('hl');try{await W(AUTO?10:500)}catch(e){return}b.click()}})}
+const P=h=>CAT.find(p=>p.h==h);
+const FRESHZ=['Paris','Neuilly-sur-Seine','Boulogne'];
+const OCC=[{k:'amour',fr:'Amour, Saint-Valentin',en:'Love, Valentine’s Day',fresh:['le-bouquet-amour','les-roses','les-roses-blanches'],oth:['coeur-eternel-rouge','dome-amour-eternel','coffret-eternel']},
+{k:'anniv',fr:'Anniversaire',en:'Birthday',fresh:['le-bouquet-pastel','folie-champetre','les-roses-blanches'],oth:['coeur-eternel-pastel','le-bouquet-celeste','le-ble-naturel']},
+{k:'merci',fr:'Remerciements',en:'Thank you',fresh:['le-bouquet-blanc-1','le-bouquet-pastel','folie-champetre'],oth:['le-coffret-ble-dore','coffret-eternel','dome-de-ble']},
+{k:'fetes',fr:'Fêtes de fin d’année',en:'Festive season',fresh:['magie-dhiver','feerie-rosee'],oth:['le-ble-stephanie','l-eclat-des-fetes','couronne-rouge','le-lingot-dor']},
+{k:'deco',fr:'Décoration, pour soi',en:'Decoration, for myself',fresh:['le-bouquet-blanc-1'],oth:['le-ble-naturel','ble-totem-dore','le-ble-hortensias-blanc','le-lingot-dor']}];
+const HOL=['01-01','05-01','05-08','07-14','08-15','11-01','11-11','12-25'];
+function nextDays(n){const r=[];const d=new Date();let s=new Date(d);s.setDate(s.getDate()+(d.getHours()<12?1:2));while(r.length<n){const w=s.getDay(),k=String(s.getMonth()+1).padStart(2,'0')+'-'+String(s.getDate()).padStart(2,'0');if(w>=2&&w<=5&&!HOL.includes(k))r.push(new Date(s));s.setDate(s.getDate()+1)}return r}
+const fd=d=>{const s=d.toLocaleDateString(LANG=='en'?'en-GB':'fr-FR',{weekday:'long',day:'numeric',month:'long'});return s.charAt(0).toUpperCase()+s.slice(1)};
+const MENU=()=>[{l:t('Commander une création','Order a creation'),v:'cmd'},{l:t('Mariage, réception','Wedding, reception'),v:'mar'},{l:t('Ma commande','My order'),v:'mine'},{l:t('Livraison','Delivery'),v:'liv'},{l:t('Entretien','Care'),v:'ent'},{l:t('Une fleuriste','A florist'),v:'flo'}];
+async function menu(txt){await bot(txt||t('Puis-je faire autre chose pour vous ?','Is there anything else I can do for you?'),500);route(await ask(MENU()))}
+function route(v){return Promise.resolve().then(()=>({cmd:()=>commande({}),mar:mariage,mine:mine,liv:livraison,ent:entretien,flo:fleuriste})[v]()).catch(()=>{})}
+function hello(){C.innerHTML='';sys(t('Aujourd’hui','Today'));sys(I('lock','s')+' '+(CH=='wa'?t('Les messages sont chiffrés de bout en bout','Messages are end-to-end encrypted'):t('Conversation sécurisée · maisonlachaume.com','Secure conversation · maisonlachaume.com')))}
+async function accueil(){await bot(t('Bonjour et bienvenue chez <b>Maison Lachaume</b>, maître fleuriste depuis 1845.\nJe peux vous aider à choisir et commander une création, préparer une réception ou suivre une commande. Vous pouvez aussi m’envoyer une note vocale.','Good day and welcome to <b>Maison Lachaume</b>, master florist since 1845.\nI can help you choose and order a creation, plan a reception or follow up on an order. You can also send me a voice note.'),400)}
+// ——— commande
+async function commande(o){let occ=o.occ?OCC.find(x=>x.k==o.occ):null;
+if(!occ){await bot(t('Avec plaisir. Pour quelle occasion ?','With pleasure. What is the occasion?'));const k=await ask(OCC.map(x=>({l:t(x.fr,x.en),v:x.k})));occ=OCC.find(x=>x.k==k)}
+let z=o.zone;if(!z){await bot(t('Où faut-il livrer ?','Where should we deliver?'));z=await ask([...FRESHZ,{l:t('Ailleurs en Europe','Elsewhere in Europe'),v:'Europe'},{l:t('Royaume-Uni','United Kingdom'),v:'UK'},{l:t('États-Unis','United States'),v:'US'}])}
+const fz=FRESHZ.includes(z);let date=o.date;
+if(!date&&fz){await bot('<span class="tt">'+I('truck')+t('Livraison','Delivery')+'</span>'+t('Nos fleurs fraîches sont livrées à Paris, Neuilly et Boulogne du mardi au vendredi, dès le lendemain pour une commande passée avant midi. Quel jour souhaitez-vous ?','Our fresh flowers are delivered in Paris, Neuilly and Boulogne from Tuesday to Friday, as soon as the next day for orders placed before noon. Which day would you like?'));
+const ds=nextDays(3);const c=await ask([...ds.map(d=>({l:fd(d),v:fd(d)})),{l:t('Une autre date','Another date'),v:'x'}]);
+if(c=='x'){const tx=await askText(t('Ex. : 14 février','E.g. 14 February'));
+if(/14/.test(tx)&&/f[ée]v|feb/i.test(tx)){await bot(t('Le 14 février 2027 tombe un <b>dimanche</b>, jour où nous ne livrons pas les fleurs fraîches. Je vous propose une livraison le <b>vendredi 12 février</b> : il suffit de commander avant le jeudi 11 février à midi.','14 February 2027 falls on a <b>Sunday</b>, when we do not deliver fresh flowers. I suggest delivery on <b>Friday 12 February</b>: simply order before noon on Thursday 11 February.'),900);
+date=await ask([{l:t('Vendredi 12 février','Friday 12 February')},{l:t('Choisir une autre date','Choose another date'),v:'x'}]);if(date=='x'){date=await askText(t('Votre date','Your date'))}}else date=tx}else date=c}
+if(!date&&!fz){await bot('<span class="tt">'+I('truck')+t('Livraison','Delivery')+'</span>'+t('Pour cette destination, nous expédions le blé, les fleurs éternelles et les fleurs séchées, en 5 à 7 jours ouvrés avec un numéro de suivi. Les fleurs fraîches sont réservées à Paris, Neuilly et Boulogne.','For this destination we ship wheat, eternal and dried flowers, in 5 to 7 working days with a tracking number. Fresh flowers are only delivered in Paris, Neuilly and Boulogne.'));date=t('sous 5 à 7 jours ouvrés','within 5 to 7 working days')}
+const list=(fz?[...occ.fresh,...occ.oth.slice(0,2)]:occ.oth).map(P).filter(Boolean);
+await bot(t('Voici les créations que je vous recommande pour cette occasion :','Here are the creations I recommend for this occasion:'),600);
+const p=await askCards(list);
+let v=p.v[0];if(p.v.length>1){await bot(t('Quelle taille pour <b>'+p.fr+'</b> ?','Which size for <b>'+p.en+'</b>?'));const vi=await ask(p.v.slice(0,6).map((x,i)=>({l:(LANG=='en'?x[1]:x[0]).replace(' / ',' · ')+' · '+eu(x[2]),v:i})));v=p.v[vi]}
+if(fz&&p.f!='frais')date=t('sous 5 à 7 jours ouvrés','within 5 to 7 working days');
+await bot('<span class="tt">'+I('pen')+t('Message de la carte','Card message')+'</span>'+t('Quel message souhaitez-vous sur la carte remise au destinataire ? La facture, elle, ne se glisse jamais dans le colis, pour préserver la surprise.','What message would you like on the card handed to the recipient? The invoice is never put in the parcel, to keep the surprise.'));
+const msg=await askText(t('Votre message pour la carte','Your card message'),[t('Pas de carte','No card')]);
+const nocard=/^(pas de carte|no card)$/i.test(msg);
+const zl={Europe:t('Europe','Europe'),UK:t('Royaume-Uni','United Kingdom'),US:t('États-Unis','United States')}[z]||z;
+await bot('<span class="tt">'+I('ok')+t('Récapitulatif','Summary')+'</span><div class="card"><table><tr><td>'+t('Création','Creation')+'</td><td><b>'+(LANG=='en'?p.en:p.fr)+'</b><br>'+(LANG=='en'?v[1]:v[0]).replace(' / ',' · ')+'</td></tr><tr><td>'+t('Occasion','Occasion')+'</td><td>'+t(occ.fr,occ.en)+'</td></tr><tr><td>'+t('Livraison','Delivery')+'</td><td>'+zl+'<br>'+date+'</td></tr><tr><td>'+t('Carte','Card')+'</td><td>'+(nocard?t('Sans carte','No card'):'<i>« '+esc(msg)+' »</i>')+'</td></tr><tr class="tot"><td>'+t('Total','Total')+'</td><td>'+eu(v[2])+' '+t('TTC','incl. VAT')+'</td></tr></table></div><span class="note">'+t('Les frais de livraison s’affichent avant la validation du paiement. L’adresse exacte se saisit sur la page de paiement.','Delivery costs are shown before payment is confirmed. The exact address is entered on the payment page.')+'</span>',900);
+const ok=await ask([{l:t('Confirmer et payer','Confirm and pay'),v:1},{l:t('Modifier','Change'),v:0}]);
+if(!ok)return commande({});
+await bot(t('Voici votre lien de paiement sécurisé :','Here is your secure payment link:')+'<a class="pay" href="#" onclick="return false">'+I('lock')+'<span><b>'+t('Régler ','Pay ')+eu(v[2])+' '+t('TTC','incl. VAT')+'</b><small>maisonlachaume.com · '+t('paiement sécurisé','secure checkout')+'</small></span></a><span class="note">'+t('Dès le paiement, vous recevez la confirmation par e-mail, puis le numéro de suivi à l’expédition. Une facture ? Demandez-la simplement à contact@lachaume.com.','Once paid, you receive the confirmation by e-mail, then the tracking number when it ships. Need an invoice? Just ask contact@lachaume.com.')+'</span>',900);
+log('c',(LANG=='en'?p.en:p.fr)+' · '+(LANG=='en'?v[1]:v[0]).replace(' / ',' · ')+' · '+eu(v[2])+' '+t('TTC','incl. VAT')+' · '+zl+', '+String(date).toLowerCase()+' · '+t('lien de paiement envoyé','payment link sent'));
+await W(600);await bot(t('Merci pour votre confiance. Nos fleuristes s’occupent du reste.','Thank you for your trust. Our florists will take care of the rest.'),500);busy=0}
+// ——— mariage
+async function mariage(){await bot(t('Toutes nos félicitations ! Nos fleuristes imaginent les fleurs des réceptions et des dîners. Cinq questions pour préparer votre demande de devis.\n\n<b>1/5 · Quelle est la date du mariage ?</b>','Congratulations! Our florists design the flowers for receptions and dinners. Five questions to prepare your quote request.\n\n<b>1/5 · What is the wedding date?</b>'),800);
+const dt=await askText(t('Ex. : 12 juin 2027','E.g. 12 June 2027'));
+await bot(t('<b>2/5 · Où aura lieu la réception ?</b>','<b>2/5 · Where will the reception take place?</b>'));const li=await askText(t('Ville, arrondissement ou lieu','City, district or venue'),['Paris',t('Île-de-France','Île-de-France'),t('Ailleurs','Elsewhere')]);
+await bot(t('<b>3/5 · Combien d’invités ?</b>','<b>3/5 · How many guests?</b>'));const nb=await askText(t('Nombre d’invités','Number of guests'),[t('Moins de 50','Under 50'),'50-100',t('Plus de 150','Over 150')]);
+await bot(t('<b>4/5 · Que souhaitez-vous fleurir ?</b>','<b>4/5 · What would you like us to design?</b>'));const qu=await ask([t('Bouquet de mariée','Bridal bouquet'),t('Cérémonie','Ceremony'),t('Tables du dîner','Dinner tables'),t('L’ensemble','Everything')]);
+await bot(t('<b>5/5 · Quel style vous ressemble ?</b> Deux créations de la maison pour vous inspirer :','<b>5/5 · Which style suits you?</b> Two house creations to inspire you:'));
+add('b','<img class="ph" src="assets/le-bouquet-blanc-1_2.jpg" alt="" style="filter:none"><span class="note">'+t('Le Bouquet Blanc','The White Bouquet')+'</span>');add('b','<img class="ph" src="assets/harmonie-de-ble-dore.jpg" alt="" style="filter:none"><span class="note">'+t('Harmonie de Blé Doré, centre de table','Golden Wheat Harmony, centrepiece')+'</span>');
+const sty=await ask([t('Blanc et vert','White and green'),t('Pastel','Pastel'),t('Blé et doré','Wheat and gold'),t('À imaginer ensemble','To imagine together')]);
+await bot(t('Comment notre équipe peut-elle vous recontacter ?','How can our team get back to you?'));const ct=await ask([t('Par e-mail','By e-mail'),t('Par téléphone','By phone'),t('Ici, dans cette conversation','Here, in this conversation')]);
+await bot('<span class="tt">'+I('ring')+t('Demande de devis','Quote request')+'</span><div class="card"><table><tr><td>'+t('Événement','Event')+'</td><td>'+t('Mariage','Wedding')+'</td></tr><tr><td>Date</td><td>'+esc(dt)+'</td></tr><tr><td>'+t('Lieu','Venue')+'</td><td>'+esc(li)+'</td></tr><tr><td>'+t('Invités','Guests')+'</td><td>'+esc(nb)+'</td></tr><tr><td>'+t('À fleurir','Scope')+'</td><td>'+qu+'</td></tr><tr><td>Style</td><td>'+sty+'</td></tr><tr><td>Contact</td><td>'+ct+'</td></tr></table></div>',900);
+await bot(t('C’est transmis à nos fleuristes, avec tous ces éléments : vous n’aurez rien à répéter. Ils reviennent vers vous pour en parler et établir votre devis. Vous pouvez aussi nous rendre visite au 103 rue du Faubourg Saint-Honoré.','It has been passed on to our florists with all these details: you will not have to repeat anything. They will get back to you to discuss it and prepare your quote. You are also welcome to visit us at 103 rue du Faubourg Saint-Honoré.'),800);
+log('d',t('Mariage','Wedding')+' · '+esc(dt)+' · '+esc(li)+' · '+esc(nb)+' · '+qu+' · '+sty+' → '+t('équipe réceptions, dossier complet','receptions team, full file'));busy=0}
+// ——— réclamation
+async function reclamation(withPhoto){if(withPhoto){await W(STEP*.5);add('u','<img class="ph" src="assets/les-roses_1.jpg" alt="">'+t('Photo de la livraison de ce matin','Photo of this morning’s delivery'));log('i',t('Photo reçue · conversation marquée prioritaire','Photo received · conversation flagged as priority'))}
+await bot(t('Je suis sincèrement désolée, ce n’est pas ce que nous voulons pour vous. Merci pour la photo, elle aide nos fleuristes.\nQuel est votre numéro de commande ? Il figure dans l’e-mail de confirmation.','I am truly sorry, this is not what we want for you. Thank you for the photo, it helps our florists.\nWhat is your order number? It is in your confirmation e-mail.'),900);
+const no=await askText(t('N° de commande','Order number'));
+await bot('<span class="tt">'+I('doc')+t('Commande retrouvée','Order found')+'</span><div class="card"><table><tr><td>'+t('Commande','Order')+'</td><td>'+esc(no.replace(/\D+/g,' ').trim()||no)+'</td></tr><tr><td>'+t('Création','Creation')+'</td><td>'+t('Les Roses · 25 roses rouges','Les Roses · 25 red roses')+'</td></tr><tr><td>'+t('Livraison','Delivery')+'</td><td>'+t('ce matin, Paris','this morning, Paris')+'</td></tr></table></div>'+t('Qu’avez-vous constaté ?','What did you notice?'),800);
+const what=await ask([t('Des fleurs abîmées','Damaged flowers'),t('Vase ou emballage cassé','Broken vase or packaging'),t('Ce n’est pas ma commande','Not what I ordered'),t('Autre','Other')]);
+await bot(t('Avez-vous une autre photo, de l’ensemble ou de l’emballage ?','Do you have another photo, of the whole bouquet or the packaging?'));await ask([t('C’est tout','That is all'),t('J’en envoie une autre','I will send another')]);
+await bot('<span class="tt">'+I('ok')+t('Réclamation enregistrée','Complaint recorded')+'</span><div class="card"><table><tr><td>'+t('Commande','Order')+'</td><td>'+esc(no.replace(/\D+/g,' ').trim()||no)+'</td></tr><tr><td>'+t('Constat','Issue')+'</td><td>'+what+'</td></tr><tr><td>'+t('Pièces','Attachments')+'</td><td>'+t('1 photo','1 photo')+'</td></tr><tr><td>'+t('Suite','Next step')+'</td><td>'+t('examen par une fleuriste','review by a florist')+'</td></tr></table></div>'+t('Votre dossier complet, photo comprise, est transmis à nos fleuristes. Ils reviennent vers vous avec une solution, ici ou par e-mail, pendant les heures d’ouverture de la boutique.','Your full file, photo included, has been passed on to our florists. They will come back to you with a solution, here or by e-mail, during shop opening hours.'),1000);
+await bot(t('En attendant, merci de garder la création et son emballage. Si certaines roses tiennent encore : tiges dans l’eau jusqu’à mi-hauteur, recoupées en biseau au couteau.','In the meantime, please keep the creation and its packaging. If some roses are still fine: stems in water up to half their length, cut at an angle with a knife.'),700);
+log('r',t('Commande ','Order ')+esc(no.replace(/\D+/g,' ').trim()||no)+' · '+what+' · '+t('photo jointe · priorité haute → fleuriste · aucune promesse faite au client','photo attached · high priority → florist · no promise made to the customer'));busy=0}
+// ——— infos
+async function mine(){await bot(t('Bien sûr. De quoi s’agit-il ?','Of course. What is it about?'));const c=await ask([t('Elle est abîmée','It is damaged'),t('La modifier','Change it'),t('Une facture','An invoice'),t('Suivre ma livraison','Track my delivery')]);
+if(/abîm|damag/i.test(c))return reclamation(false);
+if(/modif|change/i.test(c)){await bot(t('Une modification (date, adresse, message) est possible sous certaines conditions. Donnez-moi votre numéro de commande et ce qui doit changer : je transmets tout de suite à l’équipe, qui vous confirme si c’est possible.','A change (date, address, message) is possible under certain conditions. Give me your order number and what needs to change: I pass it straight to the team, who will confirm whether it can be done.'));const x=await askText(t('N° de commande et modification','Order number and change'));log('i',t('Modification demandée · ','Change requested · ')+esc(x)+' → '+t('équipe','team'));await bot(t('C’est transmis. Vous recevez la réponse de l’équipe ici ou par e-mail.','Passed on. You will receive the team’s answer here or by e-mail.'));return menu()}
+if(/factur|invoice/i.test(c)){await bot(t('Aucune facture n’accompagne nos commandes, pour préserver la surprise. Indiquez-moi votre numéro de commande : je transmets votre demande et la facture vous est envoyée par e-mail.','No invoice is included with our orders, to keep the surprise. Give me your order number: I will pass on your request and the invoice will be sent to you by e-mail.'));const x=await askText(t('N° de commande','Order number'));log('i',t('Facture demandée · commande ','Invoice requested · order ')+esc(x));return menu(t('C’est noté. Autre chose ?','Noted. Anything else?'))}
+await bot(t('À l’expédition, vous recevez un e-mail avec le numéro de suivi. Pensez à vérifier vos courriers indésirables. Si vous ne le trouvez pas, donnez-moi votre numéro de commande et je le transmets à l’équipe.','When your order ships, you receive an e-mail with the tracking number. Please check your spam folder. If you cannot find it, give me your order number and I will pass it on to the team.'));return menu()}
+async function livraison(){await bot('<span class="tt">'+I('truck')+t('Livraison','Delivery')+'</span>'+t('<b>Fleurs fraîches</b> : Paris, Neuilly-sur-Seine et Boulogne, du mardi au vendredi, dès le lendemain pour une commande passée avant midi.\n<b>Autres créations</b> (blé, fleurs éternelles et séchées) : 5 à 7 jours ouvrés en Europe, au Royaume-Uni et aux États-Unis, avec numéro de suivi.\nLes frais de livraison s’affichent avant la validation du paiement.','<b>Fresh flowers</b>: Paris, Neuilly-sur-Seine and Boulogne, Tuesday to Friday, as soon as the next day for orders placed before noon.\n<b>Other creations</b> (wheat, eternal and dried flowers): 5 to 7 working days in Europe, the UK and the US, with a tracking number.\nDelivery costs are shown before payment is confirmed.'),800);log('i',t('Question livraison · réponse automatique','Delivery question · automatic answer'));return menu()}
+async function entretien(){await bot(t('Pour quelle création ?','For which creation?'));const c=await ask([t('Le blé','Wheat'),t('Fleurs éternelles','Eternal flowers'),t('Fleurs fraîches','Fresh flowers')]);
+const A={b:t('Le blé se conserve plusieurs années. Gardez-le dans un lieu sec, loin d’un radiateur allumé, et époussetez-le très délicatement. Le blé naturel prend peu à peu une teinte beige-jaune à la lumière.','Wheat keeps for several years. Keep it somewhere dry, away from a hot radiator, and dust it very gently. Natural wheat slowly turns beige-yellow in the light.'),
+e:t('Ce sont de vraies fleurs, stabilisées au moment où elles sont les plus belles : elles gardent leur éclat au moins un an. Laissez l’écrin ouvert ou entrouvert, à température ambiante et à l’abri du soleil direct. Ne les arrosez pas. Un plumeau suffit pour la poussière ; évitez le contact avec des tissus ou surfaces claires.','They are real flowers, stabilised at their most beautiful: they keep their beauty for at least a year. Leave the box open or ajar, at room temperature and out of direct sunlight. Do not water them. A feather duster is enough for dust; avoid contact with light fabrics or surfaces.'),
+f:t('Dès réception, mettez les fleurs dans l’eau, tiges immergées à mi-hauteur. Tous les 2 jours, recoupez les tiges en biseau avec un couteau plutôt qu’avec des ciseaux. Tous les 3 jours, changez l’eau.','On arrival, put the flowers in water, stems submerged halfway. Every 2 days, cut the stems at an angle with a knife rather than scissors. Every 3 days, change the water.')};
+await bot(/bl|whe/i.test(c)?A.b:/tern/i.test(c)?A.e:A.f,800);log('i',t('Conseil d’entretien · ','Care advice · ')+c);return menu()}
+async function fleuriste(){await bot(t('Je préviens une fleuriste, avec le résumé de notre échange. Elle vous répond ici pendant les heures d’ouverture : lundi 9 h-18 h, mardi au vendredi 8 h 30-19 h (mercredi dès 9 h), samedi 8 h 30-17 h. La boutique est fermée le dimanche.','I am letting a florist know, with a summary of our conversation. She will reply here during opening hours: Monday 9am-6pm, Tuesday to Friday 8.30am-7pm (Wednesday from 9am), Saturday 8.30am-5pm. The shop is closed on Sunday.'),800);log('i',t('Relais vers une fleuriste · résumé joint','Hand-over to a florist · summary attached'));busy=0}
+async function libre(v){if(busy)return;busy=1;const s=v.toLowerCase();try{
+if(/livr|deliver|zone/.test(s))return await livraison();if(/factur|invoice/.test(s))return await mine();if(/mariage|wedding|réception|reception|devis|quote/.test(s))return await mariage();
+if(/abîm|abim|damag|cass|broken/.test(s))return await reclamation(false);if(/entretien|care|blé|wheat|éternel|etern/.test(s))return await entretien();if(/fleuriste|florist|humain|human|conseill/.test(s))return await fleuriste();
+if(/command|order|bouquet|rose|fleur|flower|offrir|gift/.test(s))return await commande({});
+await bot(t('Je peux vous aider à commander, préparer une réception, suivre une commande ou vous mettre en relation avec une fleuriste.','I can help you order, plan a reception, follow up on an order or put you in touch with a florist.'));route(await ask(MENU()))}catch(e){}finally{busy=0}}
+// ——— parcours
+async function vocal(auto){add('u','<div class="voice"><span class="pl">'+I('play')+'</span><span class="wv"></span><small>0:09</small></div><span class="tx">'+t('« Bonjour, je voudrais faire livrer des roses blanches à ma mère, à Neuilly, pour son anniversaire, le vendredi 22 janvier. »','“Hello, I would like white roses delivered to my mother in Neuilly for her birthday, on Friday 22 January.”')+'</span>');
+log('i',t('Note vocale transcrite','Voice note transcribed'));
+await bot(t('J’ai bien écouté votre note vocale :\n'+I('ok')+' roses blanches · anniversaire\n'+I('pin')+' Neuilly-sur-Seine · vendredi 22 janvier\nNous livrons bien Neuilly ce jour-là. Voici notre création :','I listened to your voice note:\n'+I('ok')+' white roses · birthday\n'+I('pin')+' Neuilly-sur-Seine · Friday 22 January\nWe do deliver to Neuilly on that day. Here is our creation:'),1000);
+const p=P('les-roses-blanches');if(auto)Q.unshift('les-roses-blanches');await askCards([p]);
+await bot(t('Quelle taille ?','Which size?'));const vi=await ask(p.v.slice(0,6).map((x,i)=>({l:(LANG=='en'?x[1]:x[0]).replace(' / ',' · ')+' · '+eu(x[2]),v:i})));const v=p.v[vi];
+await bot('<span class="tt">'+I('pen')+t('Message de la carte','Card message')+'</span>'+t('Quel message pour votre maman ?','What message for your mother?'));const msg=await askText(t('Votre message pour la carte','Your card message'),[t('Pas de carte','No card')]);
+await bot('<span class="tt">'+I('ok')+t('Récapitulatif','Summary')+'</span><div class="card"><table><tr><td>'+t('Création','Creation')+'</td><td><b>'+t(p.fr,p.en)+'</b><br>'+(LANG=='en'?v[1]:v[0]).replace(' / ',' · ')+'</td></tr><tr><td>'+t('Livraison','Delivery')+'</td><td>Neuilly-sur-Seine<br>'+t('vendredi 22 janvier','Friday 22 January')+'</td></tr><tr><td>'+t('Carte','Card')+'</td><td><i>« '+esc(msg)+' »</i></td></tr><tr class="tot"><td>Total</td><td>'+eu(v[2])+' '+t('TTC','incl. VAT')+'</td></tr></table></div><span class="note">'+t('Les frais de livraison s’affichent avant la validation du paiement.','Delivery costs are shown before payment is confirmed.')+'</span>',900);
+await ask([{l:t('Confirmer et payer','Confirm and pay'),v:1}]);
+await bot(t('Voici votre lien de paiement sécurisé :','Here is your secure payment link:')+'<a class="pay" href="#" onclick="return false">'+I('lock')+'<span><b>'+t('Régler ','Pay ')+eu(v[2])+' '+t('TTC','incl. VAT')+'</b><small>maisonlachaume.com · '+t('paiement sécurisé','secure checkout')+'</small></span></a>',800);
+log('c',t(p.fr,p.en)+' · '+(LANG=='en'?v[1]:v[0]).replace(' / ',' · ')+' · '+eu(v[2])+' '+t('TTC','incl. VAT')+' · Neuilly, '+t('22 janvier','22 January')+' · '+t('lien de paiement envoyé','payment link sent'));busy=0}
+const SC={
+sv:async()=>{Q=['Paris',t('autre date','another date'),t('14 février','14 February'),t('Vendredi 12','Friday 12'),'le-bouquet-amour',t('21 roses · sans vase','21 roses · without vase'),t('Joyeuse Saint-Valentin, mon amour. Thomas','Happy Valentine’s Day, my love. Thomas'),t('Confirmer','Confirm')];
+await W(300);add('u',t('Bonjour, je voudrais faire livrer des fleurs pour la Saint-Valentin.','Hello, I would like flowers delivered for Valentine’s Day.'));await bot(t('Quelle belle attention. Je vous accompagne.','What a lovely thought. Let me help you.'),600);await commande({occ:'amour'})},
+mar:async()=>{Q=[t('12 juin 2027','12 June 2027'),'Paris 16e',t('120 invités','120 guests'),t('L’ensemble','Everything'),t('Blanc et vert','White and green'),t('Ici','Here')];await W(300);add('u',t('Bonjour, nous nous marions en juin et aimerions un devis pour les fleurs.','Hello, we are getting married in June and would like a quote for the flowers.'));await mariage()},
+rec:async()=>{Q=[t('Commande n° 2413','Order no. 2413'),t('fleurs abîmées','damaged flowers'),t('C’est tout','That is all')];await W(300);add('u',t('Bonjour, j’ai reçu mon bouquet ce matin et plusieurs roses sont abîmées.','Hello, I received my bouquet this morning and several roses are damaged.'));await reclamation(true)},
+voc:async()=>{Q=[t('25 roses blanches · sans','25 white roses · without'),t('Joyeux anniversaire, Maman. Je t’embrasse. Julie','Happy birthday, Mum. With love, Julie'),t('Confirmer','Confirm')];await W(300);const m=document.getElementById('mic');m.classList.add('rec');st(t('enregistrement…','recording…'));await W(AUTO?20:1500);m.classList.remove('rec');st('');await vocal(true)},
+lib:async()=>{Q=[];await W(200);add('u',t('Bonjour, je souhaite commander.','Hello, I would like to place an order.'));await commande({})}};
+async function play(k){RUN++;Q=[];pending=null;busy=1;IN.value='';hello();document.querySelectorAll('.cap').forEach(c=>c.classList.toggle('on',c.dataset.go==k));
+try{if(k){await accueil();await SC[k]()}else{await accueil();busy=0;route(await ask(MENU()))}}catch(e){}busy=0}
+document.querySelectorAll('.cap').forEach(c=>c.onclick=()=>{play(c.dataset.go);if(innerWidth<980)document.getElementById('dev').scrollIntoView({behavior:'smooth'})});
+const snd=()=>{const v=IN.value.trim();if(!v)return;IN.value='';if(pending)return pending(v);add('u',esc(v));libre(v)};
+document.getElementById('send').onclick=snd;IN.onkeydown=e=>{if(e.key=='Enter')snd()};
+document.getElementById('mic').onclick=()=>play('voc');
+function setLang(l){LANG=l;document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
+document.querySelectorAll('[data-t]').forEach(e=>{const v=TX[l][e.dataset.t];if(v!==undefined)e.innerHTML=v});
+document.getElementById('mods').innerHTML=MODS[l].map((m,i)=>'<div><span>'+(i+1)+'</span>'+m+'</div>').join('');
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=I(e.dataset.i));IN.placeholder=t('Écrivez votre message…','Type a message…');document.title=t('Maison Lachaume · Commander en une conversation','Maison Lachaume · Order in one conversation');play(null)}
+function setCh(c){CH=c;document.getElementById('dev').classList.toggle('site',c=='site');document.querySelectorAll('.chs button').forEach(b=>b.classList.toggle('on',b.dataset.ch==c));st(t('en ligne','online'));play(null)}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+document.querySelectorAll('.chs button').forEach(b=>b.onclick=()=>setCh(b.dataset.ch));
+const qs=new URLSearchParams(location.search);if(qs.get('ch')=='site'){CH='site';document.getElementById('dev').classList.add('site');document.querySelectorAll('.chs button').forEach(b=>b.classList.toggle('on',b.dataset.ch=='site'))}
+setLang(qs.get('lang')=='en'?'en':'fr');if(qs.get('p'))play(qs.get('p'));
+</script></body></html>
